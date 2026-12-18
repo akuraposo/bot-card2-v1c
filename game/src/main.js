@@ -139,6 +139,9 @@ function endRound() {
   const roundWinner = state.you.tricks === state.foe.tricks ? null
     : state.you.tricks > state.foe.tricks ? 'you' : 'foe';
   if (roundWinner) state[roundWinner === 'you' ? 'foe' : 'you'].hearts--;
+  // Sweep bonus: take every trick in a round and the market throws in 5 extra coins.
+  const sweeper = state.you.tricks === HAND_SIZE ? 'you' : state.foe.tricks === HAND_SIZE ? 'foe' : null;
+  if (sweeper) { state[sweeper].coins += 5; log(`🧹 Sweep! ${sweeper === 'you' ? 'You take' : 'Bramble takes'} all 8 tricks: +5 bonus coins.`); }
   paintHud(state);
   if (state.you.coins >= GOAL || state.foe.hearts <= 0) return endMatch(true);
   if (state.foe.coins >= GOAL || state.you.hearts <= 0) return endMatch(false);

@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mushroom Hollow Market — a trick-taking card duel</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8D%84%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<main id="stage" aria-label="Mushroom Hollow Market card game">
+  <div id="sky"></div>
+  <div id="fireflies" aria-hidden="true"></div>
+
+  <!-- Title screen -->
+  <section id="screen-title" class="screen">
+    <div class="title-badge">🍄 A TRICK-TAKING CARD DUEL 🌿</div>
+    <h1>MUSHROOM<br>HOLLOW MARKET</h1>
+    <p class="tagline">Out-bid Bramble the Badger at his own market stall.<br>
+    Follow suit, trump the trick, pocket the coins — first to <b>50 coins</b> wins the Hollow.</p>
+    <div id="title-fan" aria-hidden="true"></div>
+    <button id="btn-start" class="big-btn">▶ &nbsp;OPEN THE MARKET&nbsp; <span>Enter</span></button>
+    <div class="title-rules">
+      <span>🃏 8 cards each</span><span>♛ Trump suit changes every round</span>
+      <span>🪙 Trick coins: A=5 K=4 Q=3 J=2</span><span>❤️ Lose a round, lose a heart</span>
+    </div>
+    <p class="keys">Mouse: click a card &nbsp;·&nbsp; Keys: 1–8 or ← → + Enter &nbsp;·&nbsp; M sound &nbsp;·&nbsp; R restart</p>
+  </section>
+
+  <!-- Table screen -->
+  <section id="screen-table" class="screen hidden">
+    <header id="hud">
+      <div class="hud-side foe">
+        <div class="avatar">🦡</div>
+        <div><div class="who">BRAMBLE <small>the Badger</small></div>
+        <div class="stats"><span id="foe-coins">🪙 0</span><span id="foe-hearts">❤️❤️❤️❤️❤️</span><span id="foe-tricks">tricks 0</span></div></div>
+      </div>
+      <div id="trump-box">
+        <div id="round-label">ROUND 1 · MARKET DAY</div>
+        <div id="trump-label">TRUMP</div>
+        <div id="goal-label">first to 50 🪙</div>
+      </div>
+      <div class="hud-side you">
+        <div><div class="who">YOU <small>the Forager</small></div>
+        <div class="stats"><span id="you-coins">🪙 0</span><span id="you-hearts">❤️❤️❤️❤️❤️</span><span id="you-tricks">tricks 0</span></div></div>
+        <div class="avatar">🧺</div>
+      </div>
+    </header>
+
+    <div id="foe-hand" class="hand foe-hand" aria-label="Bramble's hand"></div>
+
+    <div id="felt">
+      <div id="felt-ring"></div>
+      <div id="trick">
+        <div class="trick-slot" id="slot-foe"><span class="slot-name">BRAMBLE</span></div>
+        <div id="trick-mid"><div id="pot">🪙 0</div><div id="turn-banner">Your lead</div></div>
+        <div class="trick-slot" id="slot-you"><span class="slot-name">YOU</span></div>
+      </div>
+      <div id="log" role="status" aria-live="polite"></div>
+    </div>
+
+    <div id="you-hand" class="hand you-hand" aria-label="Your hand"></div>
+    <footer id="hint">Click a glowing card — you must follow suit if you can. Trump beats the led suit.</footer>
+  </section>
+
+  <!-- End screen (win or loss) -->
+  <section id="screen-end" class="screen hidden">
+    <div id="end-emoji">🏆</div>
+    <h1 id="end-title">YOU WIN THE HOLLOW!</h1>
+    <p id="end-sub">Bramble tips his hat and hands over the market keys.</p>
+    <div id="end-fan" aria-hidden="true"></div>
+    <div id="end-score"></div>
+    <button id="btn-again" class="big-btn">↻ &nbsp;PLAY AGAIN&nbsp; <span>R</span></button>
+  </section>
+</main>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,81 @@
+/* Mushroom Hollow Market — night-market table, big readable cards. */
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;background:#0b1f16;font-family:Georgia,'Times New Roman',serif;color:#fff8e7}
+#stage{position:fixed;inset:0;background:radial-gradient(120% 90% at 50% 0%,#2e6b4f 0%,#17402e 45%,#0b2418 100%)}
+#sky{position:absolute;inset:0;background:
+ radial-gradient(600px 300px at 15% -5%,rgba(255,214,120,.35),transparent 60%),
+ radial-gradient(700px 340px at 85% -5%,rgba(255,170,90,.28),transparent 60%),
+ radial-gradient(900px 500px at 50% 115%,rgba(20,90,55,.55),transparent 65%)}
+#fireflies{position:absolute;inset:0;pointer-events:none}
+#fireflies i{position:absolute;width:5px;height:5px;border-radius:50%;background:#ffe9a3;box-shadow:0 0 10px 3px rgba(255,233,163,.8);animation:drift 7s ease-in-out infinite alternate}
+@keyframes drift{from{transform:translate(0,0);opacity:.5}to{transform:translate(26px,-34px);opacity:1}}
+.screen{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:18px;text-align:center}
+.hidden{display:none!important}
+/* ---------- title ---------- */
+.title-badge{font-family:Verdana,sans-serif;font-weight:700;letter-spacing:3px;font-size:17px;color:#ffe9a3;background:rgba(0,0,0,.35);border:2px solid #d9a441;border-radius:999px;padding:7px 22px}
+h1{font-size:88px;line-height:.98;letter-spacing:2px;color:#fff3d6;text-shadow:0 4px 0 #7a4a12,0 8px 24px rgba(0,0,0,.65)}
+.tagline{font-size:23px;line-height:1.35;color:#eaf6df;text-shadow:0 2px 6px rgba(0,0,0,.6)}
+.tagline b{color:#ffd76a}
+#title-fan,#end-fan{display:flex;justify-content:center;height:168px;align-items:flex-end;margin-top:2px}
+.big-btn{font-family:Verdana,sans-serif;font-size:26px;font-weight:800;letter-spacing:1px;color:#3a2403;background:linear-gradient(#ffe08a,#f2b63c);border:3px solid #fff3d6;border-radius:16px;padding:15px 38px;cursor:pointer;box-shadow:0 8px 0 #8a5a10,0 16px 30px rgba(0,0,0,.5);transition:transform .12s}
+.big-btn:hover{transform:translateY(-3px) scale(1.03)}
+.big-btn span{font-size:15px;background:rgba(0,0,0,.22);border-radius:6px;padding:2px 8px;color:#fff}
+.title-rules{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;font-family:Verdana,sans-serif;font-size:16px;font-weight:700}
+.title-rules span{background:rgba(0,0,0,.42);border:1.5px solid rgba(255,233,163,.65);border-radius:999px;padding:7px 16px}
+.keys{font-family:Verdana,sans-serif;font-size:14px;color:#cfe8c8}
+/* ---------- cards ---------- */
+.card{position:relative;width:104px;height:146px;border-radius:13px;background:linear-gradient(160deg,#fffdf4,#f7ecd2);border:3px solid #8a6a2f;box-shadow:0 6px 14px rgba(0,0,0,.45);color:#333;flex:0 0 auto;transition:transform .18s,box-shadow .18s;user-select:none}
+.card .corner{position:absolute;top:5px;left:8px;font-family:Verdana,sans-serif;font-weight:900;font-size:26px;line-height:1;text-align:center}
+.card .corner small{display:block;font-size:21px}
+.card .corner.br{top:auto;left:auto;bottom:5px;right:8px;transform:rotate(180deg)}
+.card .pip{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:62px;filter:drop-shadow(0 3px 3px rgba(0,0,0,.25))}
+.card .suit-name{position:absolute;left:4px;right:34px;bottom:9px;font-family:Verdana,sans-serif;font-size:12px;font-weight:900;letter-spacing:1.5px;text-align:center}
+.card .corner.br small{font-size:16px}
+.card .coin{position:absolute;top:6px;right:7px;font-family:Verdana,sans-serif;font-size:14px;font-weight:900;background:#f2b63c;color:#4a2c00;border-radius:999px;padding:2px 8px;border:1.5px solid #a87414}
+.card.trump-card{border-color:#ffd76a;box-shadow:0 0 0 3px rgba(255,215,106,.75),0 8px 18px rgba(0,0,0,.5)}
+.card.back{background:repeating-linear-gradient(45deg,#7c2d3e 0 10px,#932f45 10px 20px);border-color:#e8c98a;display:flex;align-items:center;justify-content:center;font-size:52px}
+.suit-mushroom{color:#c22e2e}.suit-leaf{color:#1e8a3c}.suit-stone{color:#5b6472}.suit-dew{color:#1c6fd6}
+/* ---------- table ---------- */
+#screen-table{justify-content:flex-start;gap:6px;padding:12px 22px}
+#hud{width:100%;display:flex;justify-content:space-between;align-items:stretch;gap:16px}
+.hud-side{display:flex;gap:12px;align-items:center;background:rgba(0,0,0,.42);border:2px solid rgba(255,233,163,.55);border-radius:16px;padding:8px 18px;min-width:340px}
+.hud-side.you{justify-content:flex-end;text-align:right}
+.avatar{font-size:46px}
+.who{font-family:Verdana,sans-serif;font-weight:900;font-size:24px;letter-spacing:1px}
+.who small{font-size:15px;color:#ffe9a3}
+.stats{display:flex;gap:14px;font-family:Verdana,sans-serif;font-size:19px;font-weight:700;margin-top:2px}
+.you .stats{justify-content:flex-end}
+#trump-box{background:linear-gradient(#5b3410,#3d2208);border:3px solid #ffd76a;border-radius:16px;padding:6px 26px;text-align:center;box-shadow:0 6px 18px rgba(0,0,0,.5)}
+#round-label{font-family:Verdana,sans-serif;font-size:14px;font-weight:900;letter-spacing:3px;color:#ffd76a}
+#trump-label{font-size:31px;font-weight:900;line-height:1.15}
+#goal-label{font-family:Verdana,sans-serif;font-size:13px;color:#ffe9a3}
+.hand{display:flex;justify-content:center;align-items:flex-end;min-height:150px}
+.foe-hand{min-height:104px}
+.foe-hand .card{width:74px;height:104px;margin:0 -7px}
+.foe-hand .card.back{font-size:38px}
+.you-hand .card{margin:0 -6px;cursor:pointer}
+.you-hand .card.playable{transform:translateY(-14px);box-shadow:0 0 0 3px #7dff9a,0 14px 22px rgba(0,0,0,.55)}
+.you-hand .card.playable:hover{transform:translateY(-30px) scale(1.07)}
+.you-hand .card.dim{filter:grayscale(.55) brightness(.72);cursor:not-allowed}
+.you-hand .card.selected{transform:translateY(-34px) scale(1.08);box-shadow:0 0 0 4px #ffd76a,0 16px 26px rgba(0,0,0,.6)}
+.you-hand .key-hint{position:absolute;top:-24px;left:50%;transform:translateX(-50%);font-family:Verdana,sans-serif;font-size:13px;font-weight:900;background:#0b2418;color:#ffe9a3;border:1.5px solid #d9a441;border-radius:6px;padding:1px 7px}
+#felt{position:relative;width:min(1060px,96vw);flex:1;background:radial-gradient(75% 90% at 50% 45%,#2f8a5c,#1c5c3c 70%,#14452d);border:10px solid #6b4423;border-radius:50%/46%;box-shadow:inset 0 0 60px rgba(0,0,0,.55),0 14px 34px rgba(0,0,0,.5);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:10px 40px}
+#felt-ring{position:absolute;inset:16px;border:2.5px dashed rgba(255,233,163,.5);border-radius:50%/46%;pointer-events:none}
+#trick{display:flex;align-items:center;gap:34px}
+.trick-slot{width:118px;height:168px;border:3px dashed rgba(255,255,255,.45);border-radius:15px;display:flex;align-items:center;justify-content:center;position:relative}
+.slot-name{position:absolute;top:-26px;left:0;right:0;font-family:Verdana,sans-serif;font-size:14px;font-weight:900;letter-spacing:2px;color:#ffe9a3}
+.trick-slot .card{animation:slam .32s cubic-bezier(.2,1.6,.4,1)}
+.trick-slot.winner .card{box-shadow:0 0 0 5px #ffd76a,0 0 34px 8px rgba(255,215,106,.8)}
+@keyframes slam{from{transform:translateY(-70px) rotate(-7deg) scale(1.25);opacity:0}to{transform:none;opacity:1}}
+#trick-mid{text-align:center;min-width:190px}
+#pot{font-size:40px;font-weight:900;color:#ffd76a;text-shadow:0 3px 8px rgba(0,0,0,.6)}
+#turn-banner{font-family:Verdana,sans-serif;font-size:19px;font-weight:900;background:rgba(0,0,0,.5);border:2px solid #d9a441;border-radius:999px;padding:7px 16px;margin-top:6px}
+#log{font-size:20px;font-style:italic;color:#fff3d6;text-shadow:0 2px 5px rgba(0,0,0,.7);min-height:26px}
+#hint{font-family:Verdana,sans-serif;font-size:15px;color:#d9f2d2}
+/* ---------- end ---------- */
+#end-emoji{font-size:96px;filter:drop-shadow(0 10px 18px rgba(0,0,0,.55));animation:bob 1.6s ease-in-out infinite alternate}
+@keyframes bob{from{transform:translateY(0) rotate(-4deg)}to{transform:translateY(-14px) rotate(4deg)}}
+#screen-end h1{font-size:76px}
+#end-sub{font-size:25px;color:#eaf6df}
+#end-score{font-family:Verdana,sans-serif;font-size:23px;font-weight:900;background:rgba(0,0,0,.45);border:2px solid #d9a441;border-radius:16px;padding:12px 30px}
+@media (max-width:900px){h1{font-size:52px}.card{width:76px;height:108px}.card .pip{font-size:44px}.hud-side{min-width:0}}
